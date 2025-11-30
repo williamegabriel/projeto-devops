@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Locadora de Filmes</title>
+</head>
+<body>
+  <h1>Locadora de Filmes</h1>
+
+  <input id="nome" placeholder="Nome do Filme" />
+  <button onclick="criarFilme()">Adicionar</button>
+
+  <h3>Filmes cadastrados:</h3>
+  <ul id="lista"></ul>
+
+<script>
+async function listarFilmes() {
+  const res = await fetch("/filmes");
+  const filmes = await res.json();
+
+  document.getElementById("lista").innerHTML =
+    filmes.map(f => `<li>${f.id} - ${f.nome}</li>`).join("");
+}
+
+async function criarFilme() {
+  const nome = document.getElementById("nome").value;
+  await fetch("/filmes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome })
+  });
+  listarFilmes();
+}
+
+listarFilmes();
+</script>
+</body>
+</html>
